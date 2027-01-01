@@ -10,9 +10,13 @@ of the Task Gravity framework.
 
 Interpretation
 --------------
-A random policy on a multi-task grid produces a small number of
-distinct (row, col, task) cells per episode. The way to *separate*
-Task Gravity from mere wall-bouncing is:
+A random policy on a 7x7 grid covers almost all reachable cells
+(unique_states=47 at noise 0, vs 15 for qlearn and 7 for greedy_q;
+see experiment/results/trr_ctrr_table.csv), so TRR_across is
+near-saturated (~0.94) for every policy and cannot by itself separate
+Task Gravity from coverage; it must be read together with
+unique_states/CTRR. The way to *separate* Task Gravity from mere
+wall-bouncing is:
 
   * **TRR**: we count revisits *across episode boundaries*. A
     gravity-locked agent repeatedly visits the same attractor
